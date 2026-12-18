@@ -49,11 +49,11 @@ async def async_setup_entry(
 
 
 class H6093MasterLight(H6093BaseEntity, LightEntity):
-    """Master projector light: global power, brightness, and all 55 preset scenes."""
+    """Master projector light: global power, brightness, active RGB color, and 55 presets."""
 
     _attr_name = None
-    _attr_supported_color_modes = {ColorMode.BRIGHTNESS}
-    _attr_color_mode = ColorMode.BRIGHTNESS
+    _attr_supported_color_modes = {ColorMode.RGB}
+    _attr_color_mode = ColorMode.RGB
     _attr_supported_features = LightEntityFeature.EFFECT
     _attr_icon = "mdi:projector"
 
@@ -71,6 +71,20 @@ class H6093MasterLight(H6093BaseEntity, LightEntity):
     def brightness(self) -> int:
         """Return global brightness (0..255)."""
         return _pct_to_ha(self._controller.state.brightness)
+
+    @property
+    def rgb_color(self) -> tuple[int, int, int]:
+        """Return the primary RGB color of the active aurora layer (or green for stars-only)."""
+        st = self._controller.state
+        if st.wave.enabled and st.wave.colors:
+            return st.wave.colors[0]
+        if st.light_flow.enabled and st.light_flow.colors:
+            return st.light_flow.colors[0]
+        if st.stars.enabled:
+            return (0, 255, 128)
+        if st.wave.colors:
+            return st.wave.colors[0]
+        return (255, 255, 255)
 
     @property
     def effect(self) -> str:
@@ -97,18 +111,35 @@ class H6093MasterLight(H6093BaseEntity, LightEntity):
         self.async_write_ha_state()
 
     async def async_turn_on(self, **kwargs: Any) -> None:
-        """Turn on the projector, optionally setting brightness and/or a scene."""
+        """Turn on the projector, optionally setting brightness, color, and/or a scene."""
         brightness_pct = (
             _ha_to_pct(int(kwargs[ATTR_BRIGHTNESS]))
             if ATTR_BRIGHTNESS in kwargs
             else None
         )
         effect = kwargs.get(ATTR_EFFECT)
+        rgb = kwargs.get(ATTR_RGB_COLOR)
 
         if effect and effect != EFFECT_CUSTOM and effect in self._controller.preset_scenes:
             await self._controller.async_activate_preset_scene(
                 effect, brightness=brightness_pct
             )
+            return
+
+        if rgb is not None:
+            color = (int(rgb[0]), int(rgb[1]), int(rgb[2]))
+            st = self._controller.state
+            if not st.wave.enabled and not st.light_flow.enabled:
+                st.wave.enabled = True
+                st.wave.colors = [color]
+            else:
+                if st.wave.enabled:
+                    st.wave.colors = [color]
+                if st.light_flow.enabled:
+                    st.light_flow.colors = [color]
+            if brightness_pct is not None:
+                await self._controller.async_set_brightness(brightness_pct, ensure_on=True)
+            await self._controller.async_push_diy(ensure_on=True)
             return
 
         if effect == EFFECT_CUSTOM:
@@ -173,7 +204,7 @@ class H6093StarsLight(H6093BaseEntity, LightEntity):
                 stars.brightness = max(0, min(100, int(last.attributes["layer_brightness"])))
             except (TypeError, ValueError):
                 pass
-        self.async_write_ha_state()
+        self._controller.notify_listeners()
 
     async def async_turn_on(self, **kwargs: Any) -> None:
         """Enable stars layer (and optionally adjust stars brightness)."""
@@ -278,7 +309,7 @@ class H6093LayerLight(H6093BaseEntity, LightEntity):
                     layer.colors = parsed
             except (TypeError, ValueError):
                 pass
-        self.async_write_ha_state()
+        self._controller.notify_listeners()
 
     async def async_turn_on(self, **kwargs: Any) -> None:
         """Enable this aurora layer and apply brightness, color, and/or mode."""

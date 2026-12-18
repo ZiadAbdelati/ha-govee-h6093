@@ -14,7 +14,7 @@ It uses its own domain (`govee_h6093`) and never holds UDP port `4001` or `4002`
 
 | Platform | Entity | Controls |
 | --- | --- | --- |
-| `light` | Projector (main) | Global power, global brightness (0 to 100%), and all 55 preset scenes plus `Custom` in the Effect menu |
+| `light` | Projector (main) | Global power, global brightness (0 to 100%), active RGB color, and all 55 preset scenes plus `Custom` in the Effect menu |
 | `light` | Stars | Laser stars on/off and relative brightness (0 to 100%) |
 | `light` | Aurora wave | On/off, brightness, RGB color, and mode (`Gradient`, `Breathing`, `Rainbow`, `Twinkle`) |
 | `light` | Light flow | On/off, brightness, RGB color, and mode (`Gradient`, `Breathing`, `Rainbow`, `Twinkle`) |
