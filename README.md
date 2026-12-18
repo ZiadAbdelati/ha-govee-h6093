@@ -104,7 +104,7 @@ Or set it up manually:
 
 ## Known limitations
 
-Govee's LAN `ptReal` protocol on the H6093 is write-only and does not report scene or layer changes back over UDP. If you change something in the Govee Home app, Home Assistant keeps showing the last state it sent. Entity states are saved across Home Assistant restarts with `RestoreEntity`.
+Govee's LAN `ptReal` protocol on the H6093 is write-only and does not report scene or layer changes back over UDP. When you pick one of the 55 preset scenes in Home Assistant, the integration decodes that preset's bundled payload so all layer, speed, direction, and star entities stay in sync and you can tweak individual settings on top of it (for multi-stage presets like Bonfire, edits start from the preset's primary stage). If you change something externally in the Govee Home app, Home Assistant keeps showing the last state it sent. Entity states are saved across Home Assistant restarts with `RestoreEntity`.
 
 The projector also has no standalone single-field UDP command for individual lighting layers. Whenever you toggle or adjust one layer, the integration rebuilds and sends the full DIY frame sequence.
 

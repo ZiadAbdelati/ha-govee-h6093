@@ -217,6 +217,51 @@ class TestH6093BundledScenes(unittest.TestCase):
             msg = protocol.build_ptreal_message(frames)
             self.assertEqual(len(msg["msg"]["data"]["command"]), len(frames))
 
+    def test_all_55_scenes_sync_into_state_and_reencode(self) -> None:
+        """Every bundled scene decodes into ProjectorState and re-encodes as DIY."""
+        scenes = scenes_mod.load_preset_scenes()
+        for label, scene in scenes.items():
+            st = state_mod.ProjectorState()
+            ok = protocol.apply_preset_to_state(st, scene.param, scene.scene_type)
+            self.assertTrue(ok, msg=f"Failed to decode preset: {label}")
+            diy_frames = protocol.build_diy_scene_frames(st)
+            self.assertGreaterEqual(len(diy_frames), 2, msg=label)
+            for frame in diy_frames:
+                self.assertEqual(len(frame), 20, msg=label)
+                self.assertEqual(frame[-1], protocol.xor_checksum(frame[:-1]), msg=label)
+
+    def test_scarlet_aurora_bonfire_white_light_sync(self) -> None:
+        """Verify decoded layer & star settings on Scarlet Aurora, Bonfire, and White Light."""
+        scenes = scenes_mod.load_preset_scenes()
+
+        st = state_mod.ProjectorState()
+        scarlet = scenes["Aurora · Scarlet Aurora"]
+        self.assertTrue(protocol.apply_preset_to_state(st, scarlet.param, scarlet.scene_type))
+        self.assertEqual(st.aurora_direction, 1)
+        self.assertTrue(st.wave.enabled)
+        self.assertEqual(st.wave.colors, [(255, 0, 0)])
+        self.assertTrue(st.light_flow.enabled)
+        self.assertEqual(st.light_flow.colors, [(255, 0, 0)])
+        self.assertTrue(st.stars.enabled)
+        self.assertFalse(st.stars.blinking)
+        self.assertTrue(st.stars.orbit)
+
+        bonfire = scenes["Natural · Bonfire"]
+        self.assertTrue(protocol.apply_preset_to_state(st, bonfire.param, bonfire.scene_type))
+        self.assertEqual(st.aurora_speed, 50)
+        self.assertEqual(st.aurora_direction, 0)
+        self.assertTrue(st.wave.enabled)
+        self.assertEqual(st.wave.colors, [(255, 0, 0), (255, 127, 0)])
+        self.assertFalse(st.light_flow.enabled)
+        self.assertFalse(st.stars.enabled)
+
+        white = scenes["Natural · White Light"]
+        self.assertTrue(protocol.apply_preset_to_state(st, white.param, white.scene_type))
+        self.assertTrue(st.wave.enabled)
+        self.assertEqual(st.wave.colors, [(255, 255, 255)])
+        self.assertFalse(st.light_flow.enabled)
+        self.assertFalse(st.stars.enabled)
+
 
 if __name__ == "__main__":
     unittest.main()

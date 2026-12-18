@@ -190,6 +190,110 @@ def build_preset_scene_frames(
     return frames
 
 
+def apply_preset_to_state(
+    state: ProjectorState,
+    param: str | None,
+    scene_type: int = SCENE_TYPE_DIY,
+) -> bool:
+    """Sync ProjectorState fields from a bundled preset scene's binary payload.
+
+    Returns True if state was updated from a recognized preset format.
+    For multi-segment scenes (e.g. 48 02/04/06), the primary first segment is
+    decoded so HA entities reflect the preset and subsequent single-setting
+    tweaks preserve the preset's colors, speeds, direction, and layers.
+    """
+    if not param:
+        # Type-0 presets with no param payload (e.g. White Light, code 99)
+        state.wave.enabled = True
+        state.wave.brightness = 100
+        state.wave.mode = 1
+        state.wave.speed = 0
+        state.wave.colors = [(255, 255, 255)]
+        state.light_flow.enabled = False
+        state.stars.enabled = False
+        return True
+
+    if scene_type != SCENE_TYPE_DIY:
+        return False
+
+    try:
+        raw = base64.b64decode(param)
+    except Exception:
+        return False
+
+    # Header: 0x48 <seg_count> <seg_len_lo> <seg_len_hi> <aurora_speed> <aurora_dir> <layer_count>
+    if len(raw) < 14 or raw[0] != 0x48 or raw[1] < 1:
+        return False
+
+    seg_len = raw[2] | (raw[3] << 8)
+    seg_end = 4 + seg_len
+    if seg_end > len(raw):
+        return False
+
+    aurora_speed = max(0, min(100, raw[4]))
+    aurora_dir = 1 if raw[5] else 0
+    layer_count = raw[6]
+    if layer_count not in (1, 2):
+        return False
+
+    pos = 7
+    decoded_layers: list[tuple[bool, int, int, int, list[RGBColor]]] = []
+    for _ in range(layer_count):
+        if pos + 5 > seg_end:
+            return False
+        enabled = bool(raw[pos])
+        bri = max(0, min(100, raw[pos + 1]))
+        mode = raw[pos + 2] if 1 <= raw[pos + 2] <= 4 else 1
+        speed = max(0, min(100, raw[pos + 3]))
+        color_cnt = raw[pos + 4]
+        pos += 5
+        if pos + 3 * color_cnt > seg_end:
+            return False
+        colors: list[RGBColor] = [
+            (raw[pos + 3 * i], raw[pos + 3 * i + 1], raw[pos + 3 * i + 2])
+            for i in range(min(color_cnt, MAX_LAYER_COLORS))
+        ]
+        pos += 3 * color_cnt
+        decoded_layers.append((enabled, bri, mode, speed, colors))
+
+    if pos + 6 > seg_end:
+        return False
+    stars_on = bool(raw[pos])
+    stars_bri = max(0, min(100, raw[pos + 1]))
+    stars_blink = bool(raw[pos + 2])
+    stars_blink_rate = max(0, min(100, raw[pos + 3]))
+    stars_orbit = bool(raw[pos + 4])
+    stars_orbit_speed = max(0, min(100, raw[pos + 5]))
+
+    state.aurora_speed = aurora_speed
+    state.aurora_direction = aurora_dir
+
+    w_en, w_bri, w_mode, w_spd, w_colors = decoded_layers[0]
+    state.wave.enabled = w_en
+    state.wave.brightness = w_bri
+    state.wave.mode = w_mode
+    state.wave.speed = w_spd
+    state.wave.colors = w_colors or [(255, 255, 255)]
+
+    if len(decoded_layers) >= 2:
+        f_en, f_bri, f_mode, f_spd, f_colors = decoded_layers[1]
+        state.light_flow.enabled = f_en
+        state.light_flow.brightness = f_bri
+        state.light_flow.mode = f_mode
+        state.light_flow.speed = f_spd
+        state.light_flow.colors = f_colors or [(255, 255, 255)]
+    else:
+        state.light_flow.enabled = False
+
+    state.stars.enabled = stars_on
+    state.stars.brightness = stars_bri
+    state.stars.blinking = stars_blink
+    state.stars.blinking_rate = stars_blink_rate
+    state.stars.orbit = stars_orbit
+    state.stars.orbit_speed = stars_orbit_speed
+    return True
+
+
 def build_volume_frames(volume: int) -> list[bytes]:
     """Encode an H6093 speaker volume command (0..100%)."""
     vol = _clamp_int("volume", volume, 0, 100)

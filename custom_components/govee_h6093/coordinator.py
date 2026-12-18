@@ -12,6 +12,7 @@ from homeassistant.helpers.device_registry import DeviceInfo
 from .const import DOMAIN, MANUFACTURER, MODEL, MODEL_NAME
 from .protocol import (
     SETTING_LOCAL_SOUND_ENABLED,
+    apply_preset_to_state,
     build_brightness_message,
     build_diy_scene_frames,
     build_play_sound_frames,
@@ -144,6 +145,7 @@ class H6093Controller:
                 await self._async_send(build_brightness_message(bri))
                 self.state.brightness = bri
             await self._async_send(build_ptreal_message(frames))
+            apply_preset_to_state(self.state, scene.param, scene.scene_type)
             self.state.active_scene = label
         self.notify_listeners()
 

@@ -1,6 +1,6 @@
 [project]
 name = "ha-govee-h6093"
-version = "0.1.2"
+version = "0.1.3"
 description = "Dedicated Home Assistant integration for the Govee H6093 Starlight Projector over local UDP."
 requires-python = ">=3.11"
 
