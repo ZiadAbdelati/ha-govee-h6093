@@ -1,0 +1,103 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Govee H6093 Starlight Projector",
+        "description": "Enable LAN Control for your H6093 in the Govee Home app and assign it a static IP (DHCP reservation) on your router.",
+        "data": {
+          "host": "Projector IP address",
+          "name": "Device name",
+          "port": "UDP port"
+        }
+      }
+    },
+    "error": {
+      "invalid_host": "Enter a valid IP address or hostname.",
+      "invalid_port": "Port must be between 1 and 65535."
+    },
+    "abort": {
+      "already_configured": "This Govee H6093 projector is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Govee H6093 Connection Settings",
+        "data": {
+          "host": "Projector IP address",
+          "port": "UDP port"
+        }
+      }
+    },
+    "error": {
+      "invalid_host": "Enter a valid IP address or hostname.",
+      "invalid_port": "Port must be between 1 and 65535."
+    }
+  },
+  "entity": {
+    "light": {
+      "stars": {
+        "name": "Stars"
+      },
+      "aurora_wave": {
+        "name": "Aurora wave"
+      },
+      "light_flow": {
+        "name": "Light flow"
+      }
+    },
+    "switch": {
+      "stars_blinking": {
+        "name": "Stars blinking"
+      },
+      "stars_orbit": {
+        "name": "Stars orbit"
+      },
+      "local_sound_enabled": {
+        "name": "Local sound playback"
+      },
+      "pairing_prompt": {
+        "name": "Speaker pairing prompt"
+      },
+      "quiet_start": {
+        "name": "Quiet startup"
+      },
+      "dreamview_laser": {
+        "name": "Stars in DreamView"
+      }
+    },
+    "number": {
+      "aurora_motor_speed": {
+        "name": "Aurora motor speed"
+      },
+      "aurora_wave_speed": {
+        "name": "Aurora wave speed"
+      },
+      "light_flow_speed": {
+        "name": "Light flow speed"
+      },
+      "stars_blinking_rate": {
+        "name": "Stars blinking rate"
+      },
+      "stars_orbit_speed": {
+        "name": "Stars orbit speed"
+      },
+      "sound_volume": {
+        "name": "Sound volume"
+      }
+    },
+    "select": {
+      "aurora_flow_direction": {
+        "name": "Aurora flow direction"
+      },
+      "sound_track": {
+        "name": "Sound track"
+      }
+    },
+    "button": {
+      "stop_sound": {
+        "name": "Stop sound"
+      }
+    }
+  }
+}

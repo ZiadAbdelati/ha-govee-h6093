@@ -1,0 +1,446 @@
+{
+  "sku": "H6093",
+  "version": 1,
+  "scenes": [
+    {
+      "category": "Aurora",
+      "name": "Emerald Aurora",
+      "code": 8641,
+      "type": 5,
+      "param": "SAEbAAEBAgFkAigBAP8AAWQBNwEA/wABHgEyATIyAA==",
+      "music_id": 0
+    },
+    {
+      "category": "Aurora",
+      "name": "Azure Aurora",
+      "code": 8642,
+      "type": 5,
+      "param": "SAEbAAEBAgFkATcBAAD/AWQCNwEAAP8BDQEeAR4yAA==",
+      "music_id": 0
+    },
+    {
+      "category": "Aurora",
+      "name": "Scarlet Aurora",
+      "code": 8643,
+      "type": 5,
+      "param": "SAEbAAEBAgFkATcB/wAAAWQCNwH/AAABHgAeAR4yAA==",
+      "music_id": 0
+    },
+    {
+      "category": "Aurora",
+      "name": "Bluish Violet Aurora",
+      "code": 8644,
+      "type": 5,
+      "param": "SAEhAAEBAgFRATcDYAAv/zz/SQAvAWQCNwH/PP8BDQEeAR4yAA==",
+      "music_id": 0
+    },
+    {
+      "category": "Aurora",
+      "name": "Multi-color Aurora",
+      "code": 8645,
+      "type": 5,
+      "param": "SAEhAAEBAgFkATIC/+T/////AWQBMgL/////5P8BHgEyATIyAA==",
+      "music_id": 0
+    },
+    {
+      "category": "Natural",
+      "name": "White Light",
+      "code": 99,
+      "type": 0,
+      "param": null,
+      "music_id": 0
+    },
+    {
+      "category": "Natural",
+      "name": "Morning",
+      "code": 8646,
+      "type": 5,
+      "param": "SAEcAA8AAQFaASgEAACOAL2ctv//////AGQBAQEBIAM=",
+      "music_id": 0
+    },
+    {
+      "category": "Natural",
+      "name": "Forest",
+      "code": 8647,
+      "type": 5,
+      "param": "SAIWAAoAAQFQBDwCAP8AAKQAATIALQEoZAAhAAoAAgABAQEAAWQBPAQA34qz/8T/27r///8BMgABASjoAw==",
+      "music_id": 5
+    },
+    {
+      "category": "Natural",
+      "name": "Rainbow",
+      "code": 8648,
+      "type": 5,
+      "param": "SAEbAAEAAgFQAQEB//7/ATwCKAH///8AAQEBAQEAAA==",
+      "music_id": 15
+    },
+    {
+      "category": "Natural",
+      "name": "Sunrise",
+      "code": 8649,
+      "type": 5,
+      "param": "SAITAAEAAQEoASgBAACOAGQBHgEeZAAZAA0AAQFkATIDAACO/3MA/wAAAGQBAQEBIAM=",
+      "music_id": 0
+    },
+    {
+      "category": "Natural",
+      "name": "Sunset",
+      "code": 8650,
+      "type": 5,
+      "param": "SAEZAAEBAQFkAQ8D/38A/wAARQBvAGQBHgEeWAI=",
+      "music_id": 0
+    },
+    {
+      "category": "Natural",
+      "name": "Tree shadow",
+      "code": 8651,
+      "type": 5,
+      "param": "SAEhAAEBAgBQAmQB////AUsBSwMAhwAplFwAgIcAMgEeAR4yAA==",
+      "music_id": 11
+    },
+    {
+      "category": "Natural",
+      "name": "Firefly",
+      "code": 8652,
+      "type": 5,
+      "param": "SAIhABQBAgEoAjIB////AUsBSwMAhwAplFwAgIcBDwEcAB4yACEAFAECASgCMgH///8BSwFLAwCHACmTXACAhwFGARkARhQA",
+      "music_id": 0
+    },
+    {
+      "category": "Natural",
+      "name": "Stream",
+      "code": 8653,
+      "type": 5,
+      "param": "SAIbAAoBAgFkAWQCAADMAOr/AAEBAQAAFAEyATIyABYAMgEBAWQBZAIAAMwA6v8AAQEBAQHIAA==",
+      "music_id": 7
+    },
+    {
+      "category": "Natural",
+      "name": "Spring Wind",
+      "code": 8654,
+      "type": 5,
+      "param": "SAInAAoAAgBaAQoD//8A/9wA7fkAAWQBCgP//wD/swDb9AABMgAtASj6ABkACgABAWQBCgP//wDw7wD0pAABMgABASj0AQ==",
+      "music_id": 4
+    },
+    {
+      "category": "Natural",
+      "name": "Ocean",
+      "code": 8655,
+      "type": 5,
+      "param": "SAIhAB4AAgBAAx8C/+SXAP//AUYCPAIAx///wAABCgEBAUYyACEAMgACAVUBRgIAAP8A//8BRgE8AgCT/wAa/wE1AQEBUDIA",
+      "music_id": 8
+    },
+    {
+      "category": "Natural",
+      "name": "Bonfire",
+      "code": 8656,
+      "type": 5,
+      "param": "SAIeADIAAgFkAWQC/wAA/38AAEIBAQH///8AFAEyATJkABYAVQABAWQEZAL/AAD/fwAAAQEBAQH6AA==",
+      "music_id": 9
+    },
+    {
+      "category": "Natural",
+      "name": "Sunny Rain",
+      "code": 8657,
+      "type": 5,
+      "param": "SAEZABQBAQEyBGQDAHr/AAD/AP/dAWQBWgAPMgA=",
+      "music_id": 6
+    },
+    {
+      "category": "Natural",
+      "name": "Moonlight",
+      "code": 8658,
+      "type": 5,
+      "param": "SAEeAAEBAgFkAWMB////AWQBBQL///8AAP8BMgABATwAAA==",
+      "music_id": 0
+    },
+    {
+      "category": "Natural",
+      "name": "Forest Mist",
+      "code": 8659,
+      "type": 5,
+      "param": "SAEhAAEAAgFkAWIB////AWQBHgMA/wAA3ngAAG0BUgEyADIyAA==",
+      "music_id": 10
+    },
+    {
+      "category": "Natural",
+      "name": "Seasonal",
+      "code": 8660,
+      "type": 5,
+      "param": "SAQTAAEAAQFkAWQBAP8AAR4BHgEeyAATAAEAAQFkAWQBAAD/AR4BHgEeyAATAAEAAQFkAWQB/wAAAR4BHgEeyAATAAEAAQFkAWQB/v7+AVgBHgEeLAE=",
+      "music_id": 0
+    },
+    {
+      "category": "Relaxation",
+      "name": "Awakening",
+      "code": 8661,
+      "type": 5,
+      "param": "SAEhAAEAAgFkAWIB////AWQBHgMA/wAA3ngAAG0BUgEyADIyAA==",
+      "music_id": 5
+    },
+    {
+      "category": "Relaxation",
+      "name": "Sleep",
+      "code": 8662,
+      "type": 5,
+      "param": "SAEWAAEAAQFBBBkCAAD/AKD/ATIALQEKMgA=",
+      "music_id": 3
+    },
+    {
+      "category": "Relaxation",
+      "name": "Dreamland",
+      "code": 8663,
+      "type": 5,
+      "param": "SAEcAAEAAQFGARQEAP//iwD/AMu/073/AQ8BHgEeMgA=",
+      "music_id": 0
+    },
+    {
+      "category": "Relaxation",
+      "name": "Dusk",
+      "code": 8664,
+      "type": 5,
+      "param": "SAEcAAEAAQFkAVAEAAD/AA9dAIffACtyASgBAQEBAAA=",
+      "music_id": 2
+    },
+    {
+      "category": "Relaxation",
+      "name": "Accompany",
+      "code": 8665,
+      "type": 5,
+      "param": "SAEbAAEAAgFgAWIB////AWQBHgH6/7YAFAEyATIyAA==",
+      "music_id": 3
+    },
+    {
+      "category": "Relaxation",
+      "name": "Sleep B",
+      "code": 18543,
+      "type": 5,
+      "param": "SAEeAAEAAgEyAQECAAD/LQCLADIBMgH///8AMgEyATIAAA==",
+      "music_id": 0
+    },
+    {
+      "category": "Relaxation",
+      "name": "Sleep C",
+      "code": 18544,
+      "type": 5,
+      "param": "SAEhAAEAAgBGATICAAD/MACaAVUBAQItAIsANKAAMgEyATIAAA==",
+      "music_id": 0
+    },
+    {
+      "category": "Relaxation",
+      "name": "Sleep D",
+      "code": 18545,
+      "type": 5,
+      "param": "SAEeAAEAAgEyAgECAAD/LQCLAVUBAQEtAIsAMgEyATIAAA==",
+      "music_id": 0
+    },
+    {
+      "category": "Universe",
+      "name": "Interstellar Travel",
+      "code": 8666,
+      "type": 5,
+      "param": "SAIYAAEAAgFkAigBiwD/AAEBAQABPwABATwyABkAOAABAVIEWgOkAP8AAP//AAABZAEBAAEyAA==",
+      "music_id": 1
+    },
+    {
+      "category": "Universe",
+      "name": "Cosmic Waves",
+      "code": 8667,
+      "type": 5,
+      "param": "SAITAAEAAQEUAQEBAAD/AQ8BAQABMgATAAEAAQEwAQEBpAD/AWQBAQABMgA=",
+      "music_id": 0
+    },
+    {
+      "category": "Universe",
+      "name": "Big Universe",
+      "code": 8668,
+      "type": 5,
+      "param": "SAIbAAEAAgFkAR4CqwD/sAAAAAEBAQABRgE8AAFkABgAAQACAVACHgGrAAAAAQEBAAFkAV4AATIA",
+      "music_id": 0
+    },
+    {
+      "category": "Universe",
+      "name": "Space Walk",
+      "code": 8669,
+      "type": 5,
+      "param": "SAEhAAEAAgFkAQEEAM/XACh0TADRAAA3AAEBAQABYwABAQEAAA==",
+      "music_id": 0
+    },
+    {
+      "category": "Universe",
+      "name": "Interstellar Voyage",
+      "code": 8700,
+      "type": 5,
+      "param": "SAIWAAEBAQFGAQECAAD/ACFbAQ8BAQABMgAZADgBAQFSBFoDpAD/AAD//wAAAWQBAQABMgA=",
+      "music_id": 0
+    },
+    {
+      "category": "Universe",
+      "name": "Vast Cosmos",
+      "code": 8701,
+      "type": 5,
+      "param": "SAIbADIAAgFkAQECAAA3AAD/AAEBAQABZAABAQFkABMAFAABAWQBAQFkAC0BZAEBAQH0AQ==",
+      "music_id": 0
+    },
+    {
+      "category": "Universe",
+      "name": "Milky Way",
+      "code": 8702,
+      "type": 5,
+      "param": "SAIeAAEAAgE3AWIB////AWQBHgK1//+9uf8BZAFkADLIABYAAQABAWQBYgIgcf+iAL4BZAABATLIAA==",
+      "music_id": 2
+    },
+    {
+      "category": "Universe",
+      "name": "Earth",
+      "code": 8703,
+      "type": 5,
+      "param": "SAEbAAEAAgFkAUIBAP+lAWQBQgEA/6UBMgEtAQ8yAA==",
+      "music_id": 2
+    },
+    {
+      "category": "Universe",
+      "name": "Meteor",
+      "code": 8704,
+      "type": 5,
+      "param": "SAIbAAUBAgAzAWQBAAD/ATIBZAGLAP8BZAE8AB5kABsAUAECAVoBZAGLAP8BMgFkAYsA/wFkAR4BHjIA",
+      "music_id": 2
+    },
+    {
+      "category": "Emotion",
+      "name": "Quiet",
+      "code": 8705,
+      "type": 5,
+      "param": "SAEnAAEBAgEtAQUDAI//ANqwAM2kAUYCBQMAj/8A2rAAzaQBHgEPAQ8yAA==",
+      "music_id": 14
+    },
+    {
+      "category": "Emotion",
+      "name": "Mysterious",
+      "code": 8706,
+      "type": 5,
+      "param": "SAIWAAEBAQEyBGICiwD//1//ABQBMgEyZAAbAAEBAgABAQEAATIBZAKLAP//X/8AAQEBAQEyAA==",
+      "music_id": 0
+    },
+    {
+      "category": "Emotion",
+      "name": "Heartbeat",
+      "code": 8707,
+      "type": 5,
+      "param": "SAIeAA8AAgBkAVUCiwD/AAD/AVoBVQH/zf8BBABQATcyABYADwABAWQEYAL/0///kv8BUAE3ATcsAQ==",
+      "music_id": 15
+    },
+    {
+      "category": "Emotion",
+      "name": "Profound",
+      "code": 8708,
+      "type": 5,
+      "param": "SAEcABQBAQFfBFAEiwD//1//////AAD/AWQBZAAyZAA=",
+      "music_id": 13
+    },
+    {
+      "category": "Emotion",
+      "name": "Soothing",
+      "code": 8709,
+      "type": 5,
+      "param": "SAEeAAEAAgE3AWIB////AWQBHgK1//+9uf8AFAEyATIyAA==",
+      "music_id": 0
+    },
+    {
+      "category": "Emotion",
+      "name": "Romantic",
+      "code": 8710,
+      "type": 5,
+      "param": "SAEhAB4BAgFkAmQC/yD/////AWQBZAL/qP//If8AZAEeAR4yAA==",
+      "music_id": 15
+    },
+    {
+      "category": "Emotion",
+      "name": "Joyful",
+      "code": 8711,
+      "type": 5,
+      "param": "SAEWACMAAQFkBGAC//8A/38AAAEBAQEBAAA=",
+      "music_id": 15
+    },
+    {
+      "category": "Emotion",
+      "name": "Meditation",
+      "code": 8712,
+      "type": 5,
+      "param": "SAEfAAEAAQFGARQFiwD/AMu/073//7H/ANqrAQ8BHgEeMgA=",
+      "music_id": 10
+    },
+    {
+      "category": "Emotion",
+      "name": "Relax",
+      "code": 8713,
+      "type": 5,
+      "param": "SAEeAAEAAgFkAh4B////AWQBPAIAx/8A15gBSAAbAVoAAA==",
+      "music_id": 12
+    },
+    {
+      "category": "Emotion",
+      "name": "Peaceful",
+      "code": 8714,
+      "type": 5,
+      "param": "SAEhAAEAAgFGAkYBAAD/AWQBWgMAAIAAMtMAACwAZQAeAR4yAA==",
+      "music_id": 14
+    },
+    {
+      "category": "Emotion",
+      "name": "Spritual",
+      "code": 8715,
+      "type": 5,
+      "param": "SAEhAAEBAgFkAQUCAM2kAGN7AVUBBQL///8AAP8BRQFcAQ8yAA==",
+      "music_id": 10
+    },
+    {
+      "category": "Emotion",
+      "name": "Healing",
+      "code": 8716,
+      "type": 5,
+      "param": "SAEhAAEAAgFkAg8B////AWQBDQP/wAD//wDD+AABSAE4AFYAAA==",
+      "music_id": 2
+    },
+    {
+      "category": "Festival",
+      "name": "Christmas",
+      "code": 8717,
+      "type": 5,
+      "param": "SAYhAGQAAgFkAWQC/0IA/38AADIBHgK1//+9uf8AFAEyATKQARsABwACATwBZAL/QgD/fwAAAQEBAAABAQEBAWQAGwAIAQIBPAFkAv9CAP9/AAABAQEAAAEBAQEBZAAbAGQBAgFkAWQC/38AVv8AAAEBAQAAAQEBAQEsARsABwECATIBZAL/fwBV/wAAAQEBAAABAQEBAWQAGwAoAAIBMgFkAv9/AFX/AAABAQEAAAEBAQEBZAA=",
+      "music_id": 16
+    },
+    {
+      "category": "Festival",
+      "name": "Halloween",
+      "code": 8718,
+      "type": 5,
+      "param": "SAYhAGQAAgFkAWQC/wAAiwD/ADIBHgK1//+9uf8AFAEyATI8ABsABwACATwBZAL/AACLAP8AAQEBAAABAQEBATwAGwAIAQIBPAFkAv8AAIYAqwABAQEAAAEBAQEBZAAbAGQBAgFkAWQCiwD//wAAAAEBAQAAAQEBAQFkABsABwECATIBZAL/AACLAP8AAQEBAAABAQEBATwAGwAOAAIBMgFkAv8AAIsA/wABAQEAAAEBAQEBPAA=",
+      "music_id": 0
+    },
+    {
+      "category": "Festival",
+      "name": "Candy Cane",
+      "code": 8719,
+      "type": 5,
+      "param": "SAYhAGQAAgFkAWQC/wAA////ADIBHgK1//+9uf8AFAEyATJQABsABwACATwBZAL/AAD///8AAQEBAAABAQEBAWQAGwAIAQIBPAFkAv8AAP///wABAQEAAAEBAQEBMgAbAGQBAgFkAWQC/wAA////AAEBAQAAAQEBAQFeARsABwECATIBZAL/AAD///8AAQEBAAABAQEBAWQAGwAOAAIBMgFkAv8AAP///wABAQEAAAEBAQEBZAA=",
+      "music_id": 16
+    },
+    {
+      "category": "Festival",
+      "name": "Christmas Bell",
+      "code": 8720,
+      "type": 5,
+      "param": "SAYhAGQAAgFkAWQC/wAA//8AADIBHgK1//+9uf8AFAEyATJkABsABwACATwBZAL/AAD//wAAAQEBAAABAQEBAWQAGwAIAQIBPAFkAv8AAP//AAABAQEAAAEBAQEBZAAbAGQBAgFkAWQC//8AAP8AAAEBAQAAAQEBAQFkABsABwECATIBZAL//wAA/wAAAQEBAAABAQEBATwAGwAOAAIBMgFkAv//AAD/AAABAQEAAAEBAQEBPAA=",
+      "music_id": 16
+    },
+    {
+      "category": "Festival",
+      "name": "Ghost",
+      "code": 8721,
+      "type": 5,
+      "param": "SAITAEYAAQFkAlMB////AGQBHgEeFAAYAEYAAgFFAkcB/wAAAAEBAQAAAQEBAQEUAA==",
+      "music_id": 0
+    }
+  ]
+}

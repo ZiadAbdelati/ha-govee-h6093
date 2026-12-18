@@ -1,0 +1,18 @@
+Govee H6093 Starlight Projector for Home Assistant
+
+This integration is not affiliated with or endorsed by Govee.
+
+Protocol research acknowledgments:
+- H6093 local UDP DIY scene layout, frame checksums, predefined scene music IDs,
+  and built-in track list were informed by SamLowrie/ioBroker.govee-aurora
+  (Apache License 2.0): https://github.com/SamLowrie/ioBroker.govee-aurora
+- Govee public scene catalog ptReal framing was informed by
+  casi-3/ha-govee-local-scenes (Apache License 2.0) and wez/govee2mqtt:
+  https://github.com/casi-3/ha-govee-local-scenes
+- H6093 speaker volume (33 32) and stop-sound (33 31 00) opcodes were informed
+  by lasswellt/govee-homeassistant issue #366:
+  https://github.com/lasswellt/govee-homeassistant/issues/366
+- H6093 local sound playback (33 31 01 <track_id>) and hardware setting
+  register opcodes (33 30 03/04/06/07) were informed by
+  teh-hippo/ha-govee-led-ble PR #667:
+  https://github.com/teh-hippo/ha-govee-led-ble/pull/667

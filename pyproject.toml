@@ -1,0 +1,12 @@
+[project]
+name = "ha-govee-h6093"
+version = "0.1.0"
+description = "Dedicated Home Assistant integration for the Govee H6093 Starlight Projector over local UDP."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100

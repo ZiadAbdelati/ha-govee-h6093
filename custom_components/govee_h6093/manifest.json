@@ -1,0 +1,11 @@
+{
+  "domain": "govee_h6093",
+  "name": "Govee H6093 Starlight Projector",
+  "codeowners": ["@ZiadAbdelati"],
+  "config_flow": true,
+  "documentation": "https://github.com/ZiadAbdelati/ha-govee-h6093",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/ZiadAbdelati/ha-govee-h6093/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

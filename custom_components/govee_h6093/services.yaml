@@ -1,0 +1,167 @@
+set_custom_scene:
+  name: Set custom scene
+  description: >-
+    Atomically configure and push a custom Govee H6093 projector scene over local
+    UDP, including multi-color palettes (1-8 RGB colors) for Aurora Wave and Light Flow.
+  target:
+    device:
+      integration: govee_h6093
+    entity:
+      integration: govee_h6093
+  fields:
+    turn_on:
+      name: Turn on
+      description: Turn the projector on if it is currently off before sending the scene.
+      default: true
+      selector:
+        boolean:
+    brightness:
+      name: Global brightness
+      description: Global projector brightness (0-100%).
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+    aurora_speed:
+      name: Aurora motor speed
+      description: Aurora motor rotation/movement speed (0-100%).
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+    aurora_direction:
+      name: Aurora flow direction
+      description: Direction of aurora movement.
+      selector:
+        select:
+          options:
+            - "Down"
+            - "Up"
+    wave_enabled:
+      name: Aurora wave enabled
+      description: Turn the aurora wave layer on or off.
+      selector:
+        boolean:
+    wave_brightness:
+      name: Aurora wave brightness
+      description: Relative brightness of the aurora wave layer (0-100%).
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+    wave_mode:
+      name: Aurora wave mode
+      description: Effect mode for the aurora wave layer.
+      selector:
+        select:
+          options:
+            - "Gradient"
+            - "Breathing"
+            - "Rainbow"
+            - "Twinkle"
+    wave_speed:
+      name: Aurora wave speed
+      description: Color animation speed for the aurora wave layer (0-100%).
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+    wave_colors:
+      name: Aurora wave colors
+      description: List of 1 to 8 [R, G, B] colors (each 0-255).
+      example: "[[0, 255, 128], [0, 80, 255]]"
+      selector:
+        object:
+    light_flow_enabled:
+      name: Light flow enabled
+      description: Turn the light flow layer on or off.
+      selector:
+        boolean:
+    light_flow_brightness:
+      name: Light flow brightness
+      description: Relative brightness of the light flow layer (0-100%).
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+    light_flow_mode:
+      name: Light flow mode
+      description: Effect mode for the light flow layer.
+      selector:
+        select:
+          options:
+            - "Gradient"
+            - "Breathing"
+            - "Rainbow"
+            - "Twinkle"
+    light_flow_speed:
+      name: Light flow speed
+      description: Color animation speed for the light flow layer (0-100%).
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+    light_flow_colors:
+      name: Light flow colors
+      description: List of 1 to 8 [R, G, B] colors (each 0-255).
+      example: "[[255, 0, 140], [120, 0, 255]]"
+      selector:
+        object:
+    stars_enabled:
+      name: Stars enabled
+      description: Turn the laser stars on or off.
+      selector:
+        boolean:
+    stars_brightness:
+      name: Stars brightness
+      description: Relative brightness of the laser stars (0-100%).
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+    stars_blinking:
+      name: Stars blinking
+      description: Enable or disable laser stars blinking.
+      selector:
+        boolean:
+    stars_blinking_rate:
+      name: Stars blinking rate
+      description: Blinking rate for the laser stars (0-100%).
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+    stars_orbit:
+      name: Stars orbit
+      description: Enable or disable laser stars rotation/orbit.
+      selector:
+        boolean:
+    stars_orbit_speed:
+      name: Stars orbit speed
+      description: Orbit speed for the laser stars (0-100%).
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
+    music:
+      name: Sound track
+      description: Built-in sound track name (e.g. "Nature · Beach Waves") or numeric ID (0-18).
+      selector:
+        text:
+    volume:
+      name: Sound volume
+      description: Built-in speaker volume (0-100%).
+      selector:
+        number:
+          min: 0
+          max: 100
+          unit_of_measurement: "%"
