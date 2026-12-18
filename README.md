@@ -92,6 +92,8 @@ Or add it manually:
 
 ### Setup
 
+After installing the integration and restarting Home Assistant, click below to add your projector:
+
 [![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=govee_h6093)
 
 Or set it up manually:
