@@ -8,7 +8,7 @@ It talks straight to the projector over Wi-Fi on UDP port `4003` using `turn`, `
 
 Matter only exposes on/off and a single static color on the H6093, and standard Govee LAN integrations do not expose the projector's separate layers. This integration gives you independent controls for laser stars, aurora wave, light flow, aurora motor speed and direction, built-in sound playback, and all 55 Govee Home preset scenes.
 
-It uses its own domain (`govee_h6093`) and never binds UDP port `4001` or `4002`, so it can run alongside Home Assistant Core's `govee_light_local`, `casi-3/ha-govee-local-scenes`, `govee2mqtt`, and Matter without port conflicts. You configure the projector's IP address directly, so it does not rely on multicast discovery. It has no external Python dependencies and bundles all 55 preset scenes in `scenes.json` so it works offline.
+It uses its own domain (`govee_h6093`) and never holds UDP port `4001` or `4002` at runtime, so it can run alongside Home Assistant Core's `govee_light_local`, `casi-3/ha-govee-local-scenes`, `govee2mqtt`, and Matter without port conflicts. During setup it briefly probes the LAN to auto-discover H6093 projectors and verify manually entered IPs, falling back cleanly if another Govee integration already holds port `4002`. It has no external Python dependencies and bundles all 55 preset scenes in `scenes.json` so it works offline.
 
 ## Entities
 
@@ -100,7 +100,7 @@ Or set it up manually:
 
 1. In Home Assistant, go to Settings, then Devices & services, then Add integration.
 2. Search for Govee H6093 Starlight Projector.
-3. Enter the projector's IP address (for example, `192.168.1.50`), pick a name, and leave UDP port `4003` as the default.
+3. Pick your discovered H6093 from the list, or choose manual entry and enter the projector's IP address (for example, `192.168.1.50`). Manual entries are probed over LAN to confirm the host is an H6093; if UDP port `4002` is in use by another Govee integration or blocked across VLANs, check Skip device verification after confirming the IP.
 
 ## Known limitations
 

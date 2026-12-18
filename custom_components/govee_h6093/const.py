@@ -10,6 +10,9 @@ MODEL_NAME = "Star Light Projector (Aurora)"
 CONF_HOST = "host"
 CONF_PORT = "port"
 CONF_NAME = "name"
+CONF_DEVICE_ID = "device_id"
+CONF_SW_VERSION = "sw_version"
+CONF_SKIP_VERIFICATION = "skip_verification"
 
 DEFAULT_PORT = 4003
 DEFAULT_NAME = "Govee Starlight Projector"

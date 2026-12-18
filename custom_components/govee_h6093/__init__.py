@@ -16,6 +16,7 @@ from .const import (
     CONF_HOST,
     CONF_NAME,
     CONF_PORT,
+    CONF_SW_VERSION,
     DEFAULT_NAME,
     DEFAULT_PORT,
     DIRECTION_NAME_TO_ID,
@@ -188,6 +189,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: H6093ConfigEntry) -> boo
     host = entry.options.get(CONF_HOST, entry.data[CONF_HOST])
     port = int(entry.options.get(CONF_PORT, entry.data.get(CONF_PORT, DEFAULT_PORT)))
     name = entry.data.get(CONF_NAME, entry.title or DEFAULT_NAME)
+    sw_version = entry.data.get(CONF_SW_VERSION)
 
     controller = H6093Controller(
         hass=hass,
@@ -195,6 +197,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: H6093ConfigEntry) -> boo
         name=name,
         host=host,
         port=port,
+        sw_version=sw_version,
     )
     entry.runtime_data = controller
     hass.data.setdefault(DOMAIN, {})[entry.entry_id] = controller

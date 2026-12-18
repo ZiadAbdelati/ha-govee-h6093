@@ -41,6 +41,7 @@ class H6093Controller:
         name: str,
         host: str,
         port: int,
+        sw_version: str | None = None,
     ) -> None:
         """Initialize the H6093 controller."""
         self.hass = hass
@@ -48,6 +49,7 @@ class H6093Controller:
         self.name = name
         self.host = host
         self.port = port
+        self.sw_version = sw_version
         self.state = ProjectorState()
         self.preset_scenes: dict[str, PresetScene] = load_preset_scenes()
         self._lock = asyncio.Lock()
@@ -62,6 +64,7 @@ class H6093Controller:
             manufacturer=MANUFACTURER,
             model=MODEL_NAME,
             model_id=MODEL,
+            sw_version=self.sw_version,
         )
 
     def add_listener(self, callback: Callable[[], None]) -> Callable[[], None]:

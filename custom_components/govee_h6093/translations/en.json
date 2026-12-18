@@ -1,19 +1,31 @@
 {
   "config": {
     "step": {
-      "user": {
+      "pick_device": {
+        "title": "Select Govee H6093 Projector",
+        "description": "Select a discovered H6093 Starlight Projector, or choose to enter an IP address manually.",
+        "data": {
+          "device": "Projector",
+          "name": "Device name"
+        }
+      },
+      "manual": {
         "title": "Govee H6093 Starlight Projector",
         "description": "Enable LAN Control for your H6093 in the Govee Home app and assign it a static IP (DHCP reservation) on your router.",
         "data": {
           "host": "Projector IP address",
           "name": "Device name",
-          "port": "UDP port"
+          "port": "UDP port",
+          "skip_verification": "Skip device verification (for firewalled VLANs or when port 4002 is busy)"
         }
       }
     },
     "error": {
       "invalid_host": "Enter a valid IP address or hostname.",
-      "invalid_port": "Port must be between 1 and 65535."
+      "invalid_port": "Port must be between 1 and 65535.",
+      "cannot_connect": "No Govee H6093 responded at this IP. Check the IP address and confirm LAN Control is enabled in the Govee Home app.",
+      "not_h6093": "The Govee device at this IP is not an H6093 Starlight Projector.",
+      "port_in_use": "UDP port 4002 is in use by another Govee integration, so this IP could not be verified automatically. Double-check the IP and enable Skip device verification to continue."
     },
     "abort": {
       "already_configured": "This Govee H6093 projector is already configured."
@@ -25,13 +37,17 @@
         "title": "Govee H6093 Connection Settings",
         "data": {
           "host": "Projector IP address",
-          "port": "UDP port"
+          "port": "UDP port",
+          "skip_verification": "Skip device verification (for firewalled VLANs or when port 4002 is busy)"
         }
       }
     },
     "error": {
       "invalid_host": "Enter a valid IP address or hostname.",
-      "invalid_port": "Port must be between 1 and 65535."
+      "invalid_port": "Port must be between 1 and 65535.",
+      "cannot_connect": "No Govee H6093 responded at this IP. Check the IP address and confirm LAN Control is enabled in the Govee Home app.",
+      "not_h6093": "The Govee device at this IP is not an H6093 Starlight Projector.",
+      "port_in_use": "UDP port 4002 is in use by another Govee integration, so this IP could not be verified automatically. Double-check the IP and enable Skip device verification to continue."
     }
   },
   "entity": {
