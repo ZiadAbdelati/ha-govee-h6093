@@ -165,3 +165,46 @@ set_custom_scene:
           min: 0
           max: 100
           unit_of_measurement: "%"
+
+save_custom_preset:
+  name: Save custom preset
+  description: >-
+    Snapshot the projector's current layers, colors, speeds, and stars as a
+    persistent custom preset shown at the top of the Effect list (★ <name>).
+  target:
+    device:
+      integration: govee_h6093
+    entity:
+      integration: govee_h6093
+  fields:
+    name:
+      name: Preset name
+      description: Name for the saved preset (saving an existing name overwrites it).
+      required: true
+      example: "Moonlight (No Stars)"
+      selector:
+        text:
+    include_brightness:
+      name: Include global brightness
+      description: Restore the current global brightness when this preset is activated.
+      default: true
+      selector:
+        boolean:
+    include_sound:
+      name: Include sound track and volume
+      description: Also save and restore the current built-in sound track and volume.
+      default: false
+      selector:
+        boolean:
+
+delete_custom_preset:
+  name: Delete custom preset
+  description: Remove a saved custom preset from the Effect list.
+  fields:
+    name:
+      name: Preset name
+      description: Name of the saved preset (with or without the ★ prefix).
+      required: true
+      example: "Moonlight (No Stars)"
+      selector:
+        text:

@@ -10,6 +10,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.device_registry import DeviceInfo
 
 from .const import DOMAIN, MANUFACTURER, MODEL, MODEL_NAME
+from .presets import CustomPreset, CustomPresetStore
 from .protocol import (
     SETTING_LOCAL_SOUND_ENABLED,
     apply_preset_to_state,
@@ -43,6 +44,7 @@ class H6093Controller:
         host: str,
         port: int,
         sw_version: str | None = None,
+        preset_store: CustomPresetStore | None = None,
     ) -> None:
         """Initialize the H6093 controller."""
         self.hass = hass
@@ -53,8 +55,23 @@ class H6093Controller:
         self.sw_version = sw_version
         self.state = ProjectorState()
         self.preset_scenes: dict[str, PresetScene] = load_preset_scenes()
+        self.preset_store: CustomPresetStore = preset_store or CustomPresetStore()
+        self.draft_preset_name: str = ""
         self._lock = asyncio.Lock()
         self._listeners: set[Callable[[], None]] = set()
+
+    def custom_preset_labels(self) -> list[str]:
+        """Return saved custom preset labels in display order."""
+        return self.preset_store.labels()
+
+    def has_custom_preset(self, label: str) -> bool:
+        """Return True if a saved custom preset matches `label`."""
+        return self.preset_store.get(label) is not None
+
+    def set_draft_preset_name(self, name: str) -> None:
+        """Update the draft preset name entered in the Configuration text entity."""
+        self.draft_preset_name = name.strip()
+        self.notify_listeners()
 
     @property
     def device_info(self) -> DeviceInfo:
@@ -148,6 +165,96 @@ class H6093Controller:
             apply_preset_to_state(self.state, scene.param, scene.scene_type)
             self.state.active_scene = label
         self.notify_listeners()
+
+    async def async_activate_custom_preset(
+        self,
+        label: str,
+        *,
+        brightness: int | None = None,
+    ) -> None:
+        """Activate a user-saved custom preset."""
+        preset = self.preset_store.get(label)
+        if preset is None:
+            raise ValueError(f"Unknown H6093 custom preset: {label}")
+
+        target_bri = brightness if brightness is not None else preset.brightness
+
+        async with self._lock:
+            preset.apply_to_state(self.state)
+            await self._async_ensure_power_on_locked()
+            if target_bri is not None:
+                bri = max(0, min(100, int(target_bri)))
+                await self._async_send(build_brightness_message(bri))
+                self.state.brightness = bri
+            frames = build_diy_scene_frames(self.state)
+            await self._async_send(build_ptreal_message(frames))
+            if preset.volume is not None:
+                vol = max(0, min(100, int(preset.volume)))
+                await self._async_send(build_ptreal_message(build_volume_frames(vol)))
+                self.state.volume = vol
+            if preset.music_id is not None:
+                self.state.music_id = preset.music_id
+                if preset.music_id == 0:
+                    await self._async_send(build_ptreal_message(build_stop_sound_frames()))
+                    await self._async_send(
+                        build_ptreal_message(
+                            build_setting_frames(SETTING_LOCAL_SOUND_ENABLED, False)
+                        )
+                    )
+                    self.state.local_sound_enabled = False
+                else:
+                    await self._async_send(
+                        build_ptreal_message(
+                            build_setting_frames(SETTING_LOCAL_SOUND_ENABLED, True)
+                        )
+                    )
+                    await self._async_send(
+                        build_ptreal_message(build_play_sound_frames(preset.music_id))
+                    )
+                    self.state.local_sound_enabled = True
+            self.state.active_scene = preset.label
+        self.notify_listeners()
+
+    async def async_save_current_as_preset(
+        self,
+        name: str,
+        *,
+        include_brightness: bool = True,
+        include_sound: bool = False,
+    ) -> CustomPreset:
+        """Snapshot the current projector state and persist it as a custom preset."""
+        preset = CustomPreset.from_state(
+            name,
+            self.state,
+            include_brightness=include_brightness,
+            include_sound=include_sound,
+        )
+        await self.preset_store.async_save_preset(preset)
+        self.state.active_scene = preset.label
+        self.draft_preset_name = ""
+        self._notify_all_controllers()
+        return preset
+
+    async def async_delete_custom_preset(self, name_or_label: str) -> str | None:
+        """Delete a saved custom preset and refresh all projector entities."""
+        deleted = await self.preset_store.async_delete_preset(name_or_label)
+        if deleted is None:
+            return None
+        for controller in self._all_controllers():
+            if controller.state.active_scene == deleted:
+                controller.state.active_scene = None
+        self._notify_all_controllers()
+        return deleted
+
+    def _all_controllers(self) -> list[H6093Controller]:
+        controllers = self.hass.data.get(DOMAIN, {})
+        if isinstance(controllers, dict) and controllers:
+            return list(controllers.values())
+        return [self]
+
+    def _notify_all_controllers(self) -> None:
+        for controller in self._all_controllers():
+            controller.notify_listeners()
 
     async def async_push_diy(self, *, ensure_on: bool = False) -> None:
         """Build and send the full DIY state packet over UDP ptReal."""

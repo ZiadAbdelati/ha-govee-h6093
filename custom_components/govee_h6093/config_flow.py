@@ -239,12 +239,89 @@ class H6093ConfigFlow(ConfigFlow, domain=DOMAIN):
 
 
 class H6093OptionsFlow(OptionsFlow):
-    """Handle options updates (host IP / port) for an existing H6093 entry."""
+    """Handle options menu (custom presets + connection settings) for an H6093 entry."""
 
     async def async_step_init(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
-        """Manage the options."""
+        """Show the options menu."""
+        controller = getattr(self.config_entry, "runtime_data", None)
+        if controller is None:
+            return await self.async_step_connection()
+
+        menu_options = ["save_preset"]
+        if controller.custom_preset_labels():
+            menu_options.append("delete_preset")
+        menu_options.append("connection")
+
+        return self.async_show_menu(step_id="init", menu_options=menu_options)
+
+    async def async_step_save_preset(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Save the projector's current look as a persistent custom preset."""
+        controller = self.config_entry.runtime_data
+        errors: dict[str, str] = {}
+
+        if user_input is not None:
+            name = str(user_input.get("name", "")).strip()
+            include_brightness = bool(user_input.get("include_brightness", True))
+            include_sound = bool(user_input.get("include_sound", False))
+            if not name:
+                errors["name"] = "invalid_preset_name"
+            else:
+                try:
+                    await controller.async_save_current_as_preset(
+                        name,
+                        include_brightness=include_brightness,
+                        include_sound=include_sound,
+                    )
+                except ValueError:
+                    errors["name"] = "invalid_preset_name"
+                else:
+                    return self.async_abort(reason="preset_saved")
+
+        default_name = (user_input or {}).get("name", controller.draft_preset_name)
+        schema = vol.Schema(
+            {
+                vol.Required("name", default=default_name): str,
+                vol.Optional(
+                    "include_brightness",
+                    default=(user_input or {}).get("include_brightness", True),
+                ): bool,
+                vol.Optional(
+                    "include_sound",
+                    default=(user_input or {}).get("include_sound", False),
+                ): bool,
+            }
+        )
+        return self.async_show_form(step_id="save_preset", data_schema=schema, errors=errors)
+
+    async def async_step_delete_preset(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Delete a saved custom preset."""
+        controller = self.config_entry.runtime_data
+        labels = controller.custom_preset_labels()
+        if not labels:
+            return self.async_abort(reason="no_custom_presets")
+
+        if user_input is not None:
+            selected = str(user_input["preset"])
+            await controller.async_delete_custom_preset(selected)
+            return self.async_abort(reason="preset_deleted")
+
+        schema = vol.Schema(
+            {
+                vol.Required("preset", default=labels[0]): vol.In(labels),
+            }
+        )
+        return self.async_show_form(step_id="delete_preset", data_schema=schema)
+
+    async def async_step_connection(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Manage the projector's IP address and UDP port."""
         errors: dict[str, str] = {}
         current_host = self.config_entry.options.get(
             CONF_HOST, self.config_entry.data[CONF_HOST]
@@ -297,4 +374,4 @@ class H6093OptionsFlow(OptionsFlow):
                 ): bool,
             }
         )
-        return self.async_show_form(step_id="init", data_schema=schema, errors=errors)
+        return self.async_show_form(step_id="connection", data_schema=schema, errors=errors)

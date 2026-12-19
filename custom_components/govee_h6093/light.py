@@ -60,7 +60,15 @@ class H6093MasterLight(H6093BaseEntity, LightEntity):
     def __init__(self, controller: H6093Controller) -> None:
         """Initialize the master projector light."""
         super().__init__(controller, "master")
-        self._attr_effect_list = [EFFECT_CUSTOM, *controller.preset_scenes.keys()]
+
+    @property
+    def effect_list(self) -> list[str]:
+        """Return Custom, saved custom presets at the top, then all 55 stock presets."""
+        return [
+            EFFECT_CUSTOM,
+            *self._controller.custom_preset_labels(),
+            *self._controller.preset_scenes.keys(),
+        ]
 
     @property
     def is_on(self) -> bool:
@@ -104,7 +112,10 @@ class H6093MasterLight(H6093BaseEntity, LightEntity):
             except (TypeError, ValueError):
                 pass
         effect = last.attributes.get(ATTR_EFFECT)
-        if isinstance(effect, str) and effect in self._controller.preset_scenes:
+        if isinstance(effect, str) and (
+            effect in self._controller.preset_scenes
+            or self._controller.has_custom_preset(effect)
+        ):
             self._controller.state.active_scene = effect
         else:
             self._controller.state.active_scene = None
@@ -120,11 +131,17 @@ class H6093MasterLight(H6093BaseEntity, LightEntity):
         effect = kwargs.get(ATTR_EFFECT)
         rgb = kwargs.get(ATTR_RGB_COLOR)
 
-        if effect and effect != EFFECT_CUSTOM and effect in self._controller.preset_scenes:
-            await self._controller.async_activate_preset_scene(
-                effect, brightness=brightness_pct
-            )
-            return
+        if effect and effect != EFFECT_CUSTOM:
+            if self._controller.has_custom_preset(effect):
+                await self._controller.async_activate_custom_preset(
+                    effect, brightness=brightness_pct
+                )
+                return
+            if effect in self._controller.preset_scenes:
+                await self._controller.async_activate_preset_scene(
+                    effect, brightness=brightness_pct
+                )
+                return
 
         if rgb is not None:
             color = (int(rgb[0]), int(rgb[1]), int(rgb[2]))

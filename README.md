@@ -14,7 +14,7 @@ It uses its own domain (`govee_h6093`) and never holds UDP port `4001` or `4002`
 
 | Platform | Entity | Controls |
 | --- | --- | --- |
-| `light` | Projector (main) | Global power, global brightness (0 to 100%), active RGB color, and all 55 preset scenes plus `Custom` in the Effect menu |
+| `light` | Projector (main) | Global power, global brightness (0 to 100%), active RGB color, saved custom presets (`★ Name`) at the top of the Effect menu, and all 55 stock preset scenes plus `Custom` |
 | `light` | Stars | Laser stars on/off and relative brightness (0 to 100%) |
 | `light` | Aurora wave | On/off, brightness, RGB color, and mode (`Gradient`, `Breathing`, `Rainbow`, `Twinkle`) |
 | `light` | Light flow | On/off, brightness, RGB color, and mode (`Gradient`, `Breathing`, `Rainbow`, `Twinkle`) |
@@ -33,6 +33,16 @@ It uses its own domain (`govee_h6093`) and never holds UDP port `4001` or `4002`
 | `select` | Aurora flow direction | `Down` or `Up` |
 | `select` | Sound track | `Off`, or play any of the 18 built-in white noise and nature tracks (`33 31 01 <id>`) |
 | `button` | Stop sound | Stops built-in sound playback (`33 31 00`) |
+| `text` | Custom preset name | Config text field for naming a custom preset before saving |
+| `button` | Save custom preset | Config button that snapshots the current projector state under `Custom preset name` |
+
+## Custom presets
+
+You can save the projector's current look (layers, multi-color palettes, speeds, direction, stars, and global brightness) as a persistent custom preset. Saved presets appear at the top of the main light's Effect dropdown with a `★ ` prefix, ahead of the 55 stock Govee scenes.
+
+- From the Device page, enter a name in `Custom preset name` under Configuration and press `Save custom preset`.
+- From the integration's Configure menu, you can save a preset (with optional brightness/sound checkboxes) or delete saved presets.
+- From automations or Developer Tools, call `govee_h6093.save_custom_preset` and `govee_h6093.delete_custom_preset`.
 
 ## Custom action (`govee_h6093.set_custom_scene`)
 

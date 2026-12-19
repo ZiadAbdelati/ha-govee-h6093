@@ -18,6 +18,11 @@ DEFAULT_PORT = 4003
 DEFAULT_NAME = "Govee Starlight Projector"
 
 EFFECT_CUSTOM = "Custom"
+CUSTOM_PRESET_PREFIX = "★ "
+
+SERVICE_SET_CUSTOM_SCENE = "set_custom_scene"
+SERVICE_SAVE_CUSTOM_PRESET = "save_custom_preset"
+SERVICE_DELETE_CUSTOM_PRESET = "delete_custom_preset"
 
 # Layer effect mode IDs used in H6093 DIY ptReal frames
 MODE_GRADIENT = 1
@@ -72,5 +77,3 @@ MUSIC_TRACKS: list[tuple[int, str]] = [
 MUSIC_ID_TO_NAME: dict[int, str] = dict(MUSIC_TRACKS)
 MUSIC_NAME_TO_ID: dict[str, int] = {name: track_id for track_id, name in MUSIC_TRACKS}
 MUSIC_OPTIONS: list[str] = [name for _, name in MUSIC_TRACKS]
-
-SERVICE_SET_CUSTOM_SCENE = "set_custom_scene"

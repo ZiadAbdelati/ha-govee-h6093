@@ -34,6 +34,30 @@
   "options": {
     "step": {
       "init": {
+        "title": "Govee H6093 Options",
+        "menu_options": {
+          "save_preset": "Save current look as custom preset",
+          "delete_preset": "Delete a custom preset",
+          "connection": "Connection settings (IP / port)"
+        }
+      },
+      "save_preset": {
+        "title": "Save Custom Preset",
+        "description": "Saves the projector's current layers, colors, speeds, and star settings at the top of the Effect dropdown (★ Name). Using an existing name overwrites it.",
+        "data": {
+          "name": "Preset name",
+          "include_brightness": "Include global brightness",
+          "include_sound": "Include built-in sound track and volume"
+        }
+      },
+      "delete_preset": {
+        "title": "Delete Custom Preset",
+        "description": "Remove a saved custom preset from the Effect dropdown.",
+        "data": {
+          "preset": "Custom preset to delete"
+        }
+      },
+      "connection": {
         "title": "Govee H6093 Connection Settings",
         "data": {
           "host": "Projector IP address",
@@ -47,7 +71,13 @@
       "invalid_port": "Port must be between 1 and 65535.",
       "cannot_connect": "No Govee H6093 responded at this IP. Check the IP address and confirm LAN Control is enabled in the Govee Home app.",
       "not_h6093": "The Govee device at this IP is not an H6093 Starlight Projector.",
-      "port_in_use": "UDP port 4002 is in use by another Govee integration, so this IP could not be verified automatically. Double-check the IP and enable Skip device verification to continue."
+      "port_in_use": "UDP port 4002 is in use by another Govee integration, so this IP could not be verified automatically. Double-check the IP and enable Skip device verification to continue.",
+      "invalid_preset_name": "Enter a non-empty preset name."
+    },
+    "abort": {
+      "preset_saved": "Custom preset saved. It is now available at the top of the Effect list.",
+      "preset_deleted": "Custom preset deleted.",
+      "no_custom_presets": "No custom presets are saved yet."
     }
   },
   "entity": {
@@ -113,6 +143,14 @@
     "button": {
       "stop_sound": {
         "name": "Stop sound"
+      },
+      "save_custom_preset": {
+        "name": "Save custom preset"
+      }
+    },
+    "text": {
+      "custom_preset_name": {
+        "name": "Custom preset name"
       }
     }
   }
